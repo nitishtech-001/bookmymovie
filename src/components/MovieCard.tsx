@@ -1,5 +1,4 @@
-// components/MovieCard.tsx
-import React from 'react';
+import Image from "next/image";
 
 export interface Movie {
     id: string;
@@ -23,15 +22,19 @@ export default function MovieCard({ movie, onSelect }: MovieCardProps) {
         <div
             onClick={() => onSelect?.(movie.id)}
 
-            className="group relative flex w-60 cursor-pointer select-none flex-col rounded-2xl border border-zinc-200/80 bg-white p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/40 hover:shadow-xl hover:shadow-rose-500/10 dark:border-zinc-800 dark:bg-zinc-900/90 dark:shadow-none dark:hover:border-rose-500/50 dark:hover:shadow-2xl dark:hover:shadow-rose-500/15 min-w-1/4 "
+            className="group relative flex w-32 sm:w-54 md:w-48 lg:min-w-64 max-w-1/2 sm:max-w-1/3 md:max-w-1/4  cursor-pointer select-none flex-col rounded-xl border border-zinc-200/80 bg-white p-1 sm:p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/40 hover:shadow-xl hover:shadow-rose-500/10 dark:border-zinc-800 dark:bg-zinc-900/90 dark:shadow-none dark:hover:border-rose-500/50 dark:hover:shadow-2xl dark:hover:shadow-rose-500/15 sm:min-w-1/5 mb-5 mx-auto"
         >
             {/* Poster Container (2:3 Aspect Ratio) */}
             <div className="relative aspect-2/3 w-full overflow-hidden rounded-xl bg-zinc-200 dark:bg-zinc-800">
-                <img
+                <Image
+                    fill
+                    unoptimized
                     src={movie.posterUrl}
                     alt={movie.title}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    className="object-fit transition-transform duration-500 ease-out group-hover:scale-105"
                 />
+
 
                 {/* Subtle Dark Gradient Overlay for Bottom Readability */}
                 <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/20 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />

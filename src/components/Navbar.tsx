@@ -1,6 +1,10 @@
 "use client"
 
 import { ModeToggle } from "./ThemeToggle"
+import { Input } from "@/components/ui/input"
+import { Search } from "lucide-react"
+import { Select, SelectTrigger, SelectGroup, SelectContent, SelectValue, SelectItem } from "./ui/select"
+
 
 const locations = ["Dhanbad", "Ranchi", "Patna", "Mumbai", "Banlore", "Delhi", "Sabarmati"]
 
@@ -10,27 +14,44 @@ export default function Navbar() {
   }
 
   return (
-    <div className="flex justify-between items-center max-w-5xl dark:bg-white/20 mx-auto px-10 rounded-md mt-2 h-10 bg-black/60">
-      <div>
-        <h4 className="text-md sm:text-lg md:text-2xl ">BookMy<span className="text-yellow-400">ShowLite</span></h4>
+    <>
+      <div className="flex justify-center items-center sm:hidden text-center w-full mt-5">
+        <h4 className="text-lg ">BookMy<span className="text-blue-400">Movie</span></h4>
       </div>
-      <div className="flex min-w-1/2 items-center justify-between">
-        <div className="border-2 rounded-md">
-          <input type="text" className="outline-0 p-0.5 pl-2" placeholder="Search here..." />
-          <button onClick={handleSumit} className="rounded-full bg-blue-400 mx-1 text-sm text-center hover:cursor-pointer w-6">OK</button>
+      <div className="flex justify-between items-center dark:bg-white/20 mx-auto px-5 sm:px-10 gap-5 rounded-md h-10 sm:h-15 bg-black/20 my-5 sm:my-10">
+
+        <div className="hidden sm:flex">
+          <h4 className="text-lg md:text-xl lg:text-2xl ">BookMy<span className="text-blue-400">Movie</span></h4>
+        </div>
+
+        <div className="flex-1 max-w-1/2">
+          <div className="flex">
+            <Input type="text" className="p-0.5 pl-2 rounded-r-none " placeholder="Search here..." />
+            <button onClick={handleSumit} className="ml-[-3] rounded-r-sm border-2 border-l-0 flex items-center justify-center hover:cursor-pointer w-12">
+              < Search />
+            </button>
+          </div>
+
         </div>
         <div className="flex gap-5 items-center ">
-          <select name="location" id="gps" className="rounded-md bg-white text-black">
-            {locations.map((value, key) => (
-              <option value={value} key={key}>{value}</option>
-            ))}
-          </select>
-          <div className="inline-block m-1">
+          <Select name="location" id="gps">
+            <SelectTrigger>
+              <SelectValue placeholder="City" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+
+                {locations.map((value, key) => (
+                  <SelectItem key={key} value={value}>{value}</SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <div className="inline-block m-1 hover:cursor-pointer">
             <ModeToggle />
           </div>
         </div>
-       
       </div>
-    </div>
+    </>
   )
 }
