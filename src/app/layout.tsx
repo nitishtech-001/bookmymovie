@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BookMyShow Lite",
+  title: "BookMyMovie",
   description: "Created by Nitish Kumar",
 };
 
