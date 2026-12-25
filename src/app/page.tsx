@@ -113,10 +113,10 @@ export default function page() {
   const handleMovieSelect = () => {
     console.log("Movie is clicked")
   }
+  
   return (
-    <div className="dark:text-white">
-      <Navbar />
-      <div className="flex gap-10 max-w-5xl mx-auto mt-20">
+    <div className="">
+      <div className="flex flex-wrap ">
         {sampleMovies.map((movie) => (
           <MovieCard key={movie.id} movie={movie} onSelect={handleMovieSelect} />
         ))}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import Navbar from "@/components/Navbar"
 
 import "./globals.css";
 
@@ -33,7 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <div className="w-[98vw] sm:max-w-[90vw] lg:max-w-[80vw] mx-auto">
+            <Navbar />
+            {children}
+          </div>
         </ThemeProvider>
       </body>
     </html>
