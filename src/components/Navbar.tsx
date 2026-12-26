@@ -15,12 +15,12 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="flex justify-center items-center sm:hidden text-center w-full mt-5">
+      <div className="flex justify-center items-center sm:hidden text-center w-full mt-5 font-semibold">
         <h4 className="text-lg ">BookMy<span className="text-blue-400">Movie</span></h4>
       </div>
       <div className="flex justify-between items-center dark:bg-white/20 mx-auto px-5 sm:px-10 gap-5 rounded-md h-10 sm:h-15 bg-black/20 my-5 sm:my-10">
 
-        <div className="hidden sm:flex">
+        <div className="hidden sm:flex font-semibold">
           <h4 className="text-lg md:text-xl lg:text-2xl ">BookMy<span className="text-blue-400">Movie</span></h4>
         </div>
 
