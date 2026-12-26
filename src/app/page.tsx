@@ -1,7 +1,6 @@
 "use client"
 
 import MovieCard from "@/components/MovieCard"
-import Navbar from "@/components/Navbar";
 
 const sampleMovies = [
   {
@@ -113,9 +112,9 @@ export default function page() {
   const handleMovieSelect = () => {
     console.log("Movie is clicked")
   }
-  
+
   return (
-    <div className="">
+    <div >
       <div className="flex flex-wrap ">
         {sampleMovies.map((movie) => (
           <MovieCard key={movie.id} movie={movie} onSelect={handleMovieSelect} />
