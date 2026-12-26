@@ -26,7 +26,7 @@ export default function Navbar() {
 
         <div className="flex-1 max-w-1/2">
           <div className="flex">
-            <Input type="text" className="p-0.5 pl-2 rounded-r-none " placeholder="Search here..." />
+            <Input type="text" className="p-0.5 pl-2 rounded-r-none h-8 sm:h-9 focus-visible:ring-0 focus-visible:border-input " placeholder="Search here..." />
             <button onClick={handleSumit} className="ml-[-3] rounded-r-sm border-2 border-l-0 flex items-center justify-center hover:cursor-pointer w-12">
               < Search />
             </button>
@@ -34,15 +34,14 @@ export default function Navbar() {
 
         </div>
         <div className="flex gap-5 items-center ">
-          <Select name="location" id="gps">
-            <SelectTrigger>
-              <SelectValue placeholder="City" />
+          <Select name="location" id="gps" modal={false} >
+            <SelectTrigger className="w-20 sm:w-32" >
+              <SelectValue placeholder="Select City" />
             </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-
+            <SelectContent alignItemWithTrigger={false} >
+              <SelectGroup >
                 {locations.map((value, key) => (
-                  <SelectItem key={key} value={value}>{value}</SelectItem>
+                  <SelectItem key={key} value={value} className="sm:cursor-pointer">{value}</SelectItem>
                 ))}
               </SelectGroup>
             </SelectContent>
