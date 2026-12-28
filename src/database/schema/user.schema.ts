@@ -4,24 +4,24 @@ const userSchema = new mongoose.Schema({
     username: {
         type: String,
         unique: true,
-        require
+        require: true
     },
     email: {
         type: String,
         unique: true,
-        require
+        require: true
     },
     password: {
         type: String,
-        require
+        require: true
     },
     avatar: {
         type: String,
         default: "https://ik.imagekit.io/nitishtech001/bookmymovie/movie_lover_profile_pic.png"
     },
-    dataofbirth: {
+    dateofbirth: {
         type: Date,
-        require
+        require: true
     }
 
 

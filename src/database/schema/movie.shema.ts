@@ -9,23 +9,23 @@ const movieSchema = new mongoose.Schema({
     posterUrl: {
         type: String,
         default: "http://www.impawards.com/2026/posters/dune_part_three_ver24.jpg",
-        require
+        require: true
     },
     rating: {
         type:String,
-        require
+        require: true
     },
     genres : {
         type: Array,
-        require
+        require: true
     },
     languages: {
         type: Array,
-        require
+        require: true
     },
     certificate: {
         type: String,
-        require
+        require: true
     },
     isPromoted: {
         type: Boolean,
