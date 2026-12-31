@@ -1,26 +1,15 @@
+import { MovieInfo } from "@/lib/responseType";
 import Image from "next/image";
 
-export interface Movie {
-    id: string;
-    title: string;
-    posterUrl: string;
-    rating: string;       // e.g., "8.9/10"
-    votes: string;        // e.g., "45.2K Votes"
-    genres: string[];     // e.g., ["Action", "Thriller"]
-    language?: string;    // e.g., "Hindi"
-    certificate?: string; // e.g., "UA"
-    isPromoted?: boolean;
-}
-
 interface MovieCardProps {
-    movie: Movie;
+    movie: MovieInfo;
     onSelect?: (id: string) => void;
 }
 
 export default function MovieCard({ movie, onSelect }: MovieCardProps) {
     return (
         <div
-            onClick={() => onSelect?.(movie.id)}
+            onClick={() => onSelect?.(movie._id)}
 
             className="group relative flex w-32 sm:w-54 md:w-48 lg:min-w-64 max-w-1/2 sm:max-w-1/3 md:max-w-1/4  cursor-pointer select-none flex-col rounded-xl border border-zinc-200/80 bg-white p-1 sm:p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-500/40 hover:shadow-xl hover:shadow-rose-500/10 dark:border-zinc-800 dark:bg-zinc-900/90 dark:shadow-none dark:hover:border-rose-500/50 dark:hover:shadow-2xl dark:hover:shadow-rose-500/15 sm:min-w-1/5 mb-5 mx-auto"
         >
@@ -89,7 +78,7 @@ export default function MovieCard({ movie, onSelect }: MovieCardProps) {
                 {/* Language & Hover Action Hint */}
                 <div className="mt-2.5 flex items-center justify-between border-t border-zinc-100 pt-2 dark:border-zinc-800/80">
                     <span className="line-clamp-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                        {movie.language || 'Hindi'}
+                        {movie.languages.join(" ") || 'Hindi'}
                     </span>
                     <span className="text-xs font-semibold text-rose-600 opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:text-rose-400">
                         Book →

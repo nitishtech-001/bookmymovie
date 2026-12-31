@@ -3,17 +3,18 @@
 import MovieCard from "@/components/MovieCard"
 import { useEffect, useState } from "react";
 import { movieService } from "@/services/movie.service"
+import { MovieInfo } from "@/lib/responseType";
 
 export default function page() {
     const { getMovie } = movieService
-    const [fetchMovies, setFetchMovies] = useState<any[]>([])
+    const [fetchMovies, setFetchMovies] = useState<MovieInfo[]>([])
     // FIX 1
     useEffect(() => {
         let cancelled = false;
 
         const getmovie = async () => {
             try {
-                const movies = await getMovie(40);
+                const movies: MovieInfo[] = await getMovie(40);
                 if (!cancelled) setFetchMovies(movies ?? []);
             } catch (err) {
                 console.error(err);
