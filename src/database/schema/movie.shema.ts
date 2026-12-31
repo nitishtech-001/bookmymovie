@@ -15,6 +15,10 @@ const movieSchema = new mongoose.Schema({
         type:String,
         require: true
     },
+    votes: {
+        type: String,
+        default: "1"
+    },
     genres : {
         type: Array,
         require: true
