@@ -5,26 +5,22 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req:NextRequest) {
     try {
-        console.log(req)
         const searchParams = req.nextUrl.searchParams
         const limit = searchParams.get("limit")
         await connectDB()
         // fetching the movie from the db
         const movies = await Movie.find().limit(parseInt(limit!))
         if (movies) {
-            return NextResponse.json({
-                message: `Total of ${movies.length} found in db`,
-                movies: movies
-            })
+            return NextResponse.json(movies)
         } else {
             return NextResponse.json({
-                message: "No movie found in Db",
-            })
+                error: "No movie found in Db",
+            }, {status: 402})
         }
     } catch (error) {
         console.error("Fetching move Error ::: ", error)
         return NextResponse.json({
-            message: "something wrong with server"
+            error: "Internal Server Error : can't find movies"
         }, { status: 500 })
     }
 }
