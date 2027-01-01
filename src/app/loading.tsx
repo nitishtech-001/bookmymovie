@@ -1,14 +1,5 @@
-"use client"
+import HomeScreenScketon from "@/components/skeleton/homescreen"
 
-import { usePathname } from "next/navigation"
-import HomeScreenSkeletion from "@/components/skeleton/homescreen"
 export default function Loading(){
-    const pathname = usePathname()
-    if(pathname == "/"){
-        return <HomeScreenSkeletion />
-    }else{
-        return (
-            <div>Not implemented yet</div>
-        )
-    }
+    return <HomeScreenScketon/>
 }
